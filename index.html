@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MrGyozo Games</title>
+<meta name="description" content="Viktor in the Big City: a comedy visual novel for Android. First 2 chapters free on Google Play.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mrgyozo.github.io/">
+<meta property="og:title" content="Viktor in the Big City">
+<meta property="og:description" content="A village lad in the big city: women, mobsters, a rooster and eight endings. First 2 chapters free on Google Play.">
+<meta property="og:image" content="https://mrgyozo.github.io/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3d1c52">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="assets/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Lilita;src:url(assets/lilita-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Baloo;font-weight:500;src:url(assets/baloo-2-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Baloo;font-weight:800;src:url(assets/baloo-2-latin-800-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--plum:#2a1338;--ink:#fff6e2;--mustard:#ffd25a;--red:#d9362a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--plum);color:var(--ink);font:500 17px/1.4 Baloo,system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;display:flex;flex-direction:column}
+.art{height:46vh;height:46svh;min-height:230px;background:url(assets/viktor.webp) 50% 14%/cover;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+.txt{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:-44px;position:relative;
+ padding:0 max(20px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+h1{margin:0;font:400 clamp(64px,21vw,92px)/.86 Lilita,Baloo,sans-serif;color:var(--mustard);text-shadow:0 4px 0 #1a0a24}
+h1 span{display:block;font:800 clamp(25px,7.6vw,34px)/1.2 Baloo,sans-serif;color:var(--ink);text-shadow:0 2px 0 #1a0a24}
+p{margin:8px 0 0;max-width:34ch}
+.get{display:block;width:100%;max-width:380px;margin-top:16px;padding:13px 16px;border-radius:18px;background:var(--red);color:#fff;font-weight:800;font-size:22px;line-height:1.2;text-decoration:none;box-shadow:0 5px 0 #8c1a12}
+.get small{display:block;font-size:16px;font-weight:500;line-height:1.3}
+.get:active{transform:translateY(3px);box-shadow:0 2px 0 #8c1a12}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+.help{font-size:15px;line-height:1.4;margin-top:16px}
+.help a{color:var(--mustard);display:inline-block;padding:6px 0}
+footer{margin-top:auto;padding-top:14px;font-size:14px;color:#cdb8d6}
+@media(min-width:820px){
+ main{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(90deg,var(--plum) 45%,#4a2260)}
+ .art{order:2;height:100vh;background-position:50% 30%;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}
+ .txt{margin:0;justify-content:center;padding:40px 5vw}
+ h1{font-size:clamp(92px,11vw,150px)}h1 span{font-size:clamp(32px,3.6vw,48px)}
+ p{font-size:20px}.help{font-size:16px}footer{margin-top:28px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="art" role="img" aria-label="Viktor winking, with a piglet on his shoulder"></div>
+<div class="txt">
+<h1>VIKTOR<span>in the Big City</span></h1>
+<p>A village lad in the big city: women, mobsters, a rooster and eight endings.</p>
+<a class="get" id="get" href="https://play.google.com/store/apps/details?id=com.mrgyozo.viktor">Get it on Google Play<small>First 2 chapters free</small></a>
+<p class="help">Button not working? Search the Play Store for <b>Viktor in the Big City</b>, or <a id="alt" href="https://play.google.com/store/apps/details?id=com.mrgyozo.viktor">open the store page here</a>.</p>
+<footer>Comedy visual novel for Android, 16+.<br>Made by MrGyozo Games.</footer>
+</div>
+</main>
+<script>
+// Instagram, Facebook and TikTok open pages in their own small browser, where a plain Play link can do nothing.
+// There the big button calls the Play Store app directly; the small link stays a plain web link.
+{
+  const ua = navigator.userAgent, id = 'com.mrgyozo.viktor';
+  const web = 'https://play.google.com/store/apps/details?id=' + id;
+  if (/Android/i.test(ua) && /Instagram|FBAN|FBAV|FB_IAB|musical_ly|TikTok|Bytedance|trill/i.test(ua))
+    document.getElementById('get').href = 'intent://details?id=' + id +
+      '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+}
+</script>
+</body>
+</html>
